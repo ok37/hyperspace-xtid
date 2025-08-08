@@ -1,0 +1,50 @@
+# Hyperspace Design Pipeline Configuration
+#general
+user = "Oleh Krupa"
+out_base = "/data/xtid/hyperspace_designs"
+hyperspace_dir = "/data/xtid/hyperspace-xtid"
+date_time_format = "%Y-%m-%d_%H-%M-%S"
+task = "design_around_promoter"
+multi_input_file = "/data/xtid/hyperspace-xtid/gene_list.csv" # path to csv file with multiple gene coordinates
+
+#gene
+genome = "hg38"  # select from [hg38, mm39, nhp]
+gene_name = "HTT"
+transcript_id = "NM_002111.8" # leave as "" to select using input
+pam = "NTCN"
+upstream_bases = 6000
+downstream_bases = 6000
+
+#spacer
+spacer_length = 20
+additional_lengths = [18, 19, 21, 22]
+
+#complementarity
+scaffold_sequence = "ATCAGAG" #scaffold sequence prior to stem loop
+complementarity_min_overlap = 3
+complementarity_gc_fraction = 1
+
+#conservation
+check_conservation = true
+conservation_genomes = ['T2T-MFA8v1.1', 'mm39']
+cons_max_mismatches = 4
+
+#offtarget - elxr only
+check_ot = true
+ot_pam="NTCN"
+mm_search_max = 1 # full spacer
+dna_bulge_max = 0 # full spacer
+
+check_trimmed_seq = true
+trimmed_seq_len = 15
+
+promoter_file = "hg38_promoters.fa"
+promoter_ot_window = 1000
+seed_len = 8 # seed search only
+seed_mm_max = 1 # seed search max mm
+
+casoffinder_path = "/data/xtid/casOffinder3"
+
+#runtime
+devices = "0 1 2 3"
+cpu_cores = 100

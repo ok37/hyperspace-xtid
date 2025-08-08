@@ -1,0 +1,46 @@
+# Hyperspace Design Pipeline Configuration
+#general
+user = "Oleh Krupa"
+out_base = "/data/xtid/hyperspace_designs"
+hyperspace_dir = "/data/xtid/hyperspace-xtid"
+date_time_format = "%Y-%m-%d_%H-%M-%S"
+task = "design_around_gene"
+multi_input_file = "/data/xtid/hyperspace-xtid/gene_list.csv" # path to csv file with multiple gene coordinates
+
+#gene
+genome = "T2T-MFA8v1.1"  # select from [hg38, mm39, T2T-MFA8v1.1]
+gene_name = "VEGFA"
+transcript_id = "XM_005552887.4"#"NM_001025250.3" # leave as "" to select using input
+pam = "TTCN"
+upstream_bases = 3000
+downstream_bases = 500
+
+#spacer
+spacer_length = 20
+additional_lengths = [18, 19, 21, 22]
+
+#complementarity
+scaffold_sequence = "ATCAGAG" #scaffold sequence prior to stem loop
+complementarity_min_overlap = 3
+complementarity_gc_fraction = 1
+
+#conservation
+check_conservation = false
+conservation_genomes = ['T2T-MFA8v1.1', 'mm39']
+cons_max_mismatches = 4
+
+#offtarget - xe only
+check_ot = true
+ot_pam="NTCN"
+mm_search_max = 1
+dna_bulge_max = 0
+
+check_trimmed_seq = true
+trimmed_seq_len = 15
+
+casoffinder_path = "/data/xtid/casOffinder3"
+
+#runtime
+type = "gpu"
+devices = "0 1 2 3"
+cpu_cores = 100

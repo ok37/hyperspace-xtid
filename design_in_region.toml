@@ -1,0 +1,49 @@
+# Hyperspace Design Pipeline Configuration
+# task = "design_in_region"
+
+#general
+user = "Oleh Krupa"
+out_base = "/data/xtid/hyperspace_designs"
+hyperspace_dir = "/data/xtid/hyperspace-xtid"
+date_time_format = "%Y-%m-%d_%H-%M-%S"
+multi_input_file = "/data/xtid/hyperspace-xtid/gene_list.csv" # path to csv file with multiple gene coordinates
+
+#gene
+genome = "mm39"  # select from [hg38, mm39, nhp]
+coordinates = "chr1:55509710-55512190" # chrom:start-end
+pam = "TTCN"
+
+#spacer
+spacer_length = 20
+additional_lengths = [18, 19, 21, 22]
+
+#complementarity
+scaffold_sequence = "ATCAGAG" #scaffold sequence prior to stem loop
+complementarity_min_overlap = 3
+complementarity_gc_fraction = 1
+
+#conservation
+check_conservation = true
+conservation_genomes = ['T2T-MFA8v1.1', 'mm39']
+cons_max_mismatches = 4
+
+#offtarget
+check_ot = false
+ot_pam="NTCN"
+mm_search_max = 1
+dna_bulge_max = 0
+rna_bulge_max = 0
+end_tail_length = 5
+casoffinder_path = "/data/xtid/casOffinder3"
+
+#ot_matrix = "X" #test
+#pam_tolerance_matrix = "X"
+#max_hits_3p = 0
+#last_n = 5
+#mm_pam_3p = 1
+#mm_body_3p = 1
+
+#runtime
+type = "gpu"
+devices = "0 1 2 3"
+cpu_cores = 100
